@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+ .account-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 50px;
+      gap: 100px;
+      position: relative;
+    }
+
+    /* --- Sidebar --- */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .sidebar button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 18px 40px;
+      border-radius: 15px;
+      font-size: 20px;
+      font-weight: 600;
+      box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 300px;
+    }
+
+    .sidebar button.active {
+      background-color: black;
+    }
+
+    .sidebar button:hover {
+      transform: translateY(-2px);
+      background-color: #43a047;
+    }
+
+    /* --- Form Section --- */
+    .account-form {
+      flex: 1;
+      max-width: 800px;
+      position: relative;
+    }
+
+    .account-header {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 25px;
+    }
+
+    .name-row .form-group {
+      flex: 1;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 18px;
+      border: 1px solid #000;
+      border-radius: 10px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 5px #4CAF50;
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .update-btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .update-btn:hover {
+      background-color: #43a047;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4CAF50;
+      position: absolute;
+      top: 10px;
+      right: 30px;
+    }
+
+@media (max-width: 1200px) {
+  .account-container {
+    padding: 40px;
+    gap: 60px;
+  }
+
+  .sidebar button {
+    width: 250px;
+    font-size: 18px;
+    padding: 16px 30px;
+  }
+
+  .account-header {
+    font-size: 28px;
+  }
+
+  input {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .update-btn {
+    font-size: 18px;
+    padding: 14px 35px;
+  }
+
+  .profile-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Tablets ≤992px */
+@media (max-width: 992px) {
+  .account-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    gap: 40px;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 0;
+  }
+
+  .sidebar button {
+    width: 45%;
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+
+  .account-form {
+    max-width: 90%;
+    position: relative;
+  }
+
+  .name-row {
+    flex-direction: column;
+  }
+
+  .profile-img {
+    position: static;
+    margin: 0 auto 20px auto;
+  }
+}
+
+/* Small Tablets / Large Mobile ≤768px */
+@media (max-width: 768px) {
+  .sidebar button {
+    width: 100%;
+    font-size: 15px;
+    padding: 12px 15px;
+  }
+
+  .account-header {
+    font-size: 24px;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .update-btn {
+    font-size: 16px;
+    padding: 12px 25px;
+  }
+}
+
+   </style>
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+        <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+  <div class="account-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button class="active" onclick="window.location.href='personalinfo.html'">Personal Information</button>
+      <button onclick="window.location.href='orders.html'">My Order</button>
+      <button onclick="window.location.href='password.html'">Password Manager</button>
+      <button onclick="window.location.href='logout.html'">Logout</button>
+    </div>
+
+    <!-- Form Section -->
+    <div class="account-form">
+      <h2 class="account-header">My Account</h2>
+      <img src="images/personal.jpg" alt="Profile Picture" class="profile-img">
+
+      <form>
+        <!-- First + Last name in one row -->
+        <div class="name-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="">
+          </div>
+        </div>
+
+        <!-- Other fields single row -->
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <input type="text" id="gender" placeholder="">
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="update-btn">Update Change</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ 
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+        <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+  
+  <section class="blog-section">
+    <div class="blog-container">
+
+      <div class="blog-header">
+        <h2>Our Blog</h2>
+        <p>Our Latest <span>News & Blogs</span></p>
+      </div>
+
+      <div class="blog-content">
+      
+        <div class="blog-posts">
+          <div class="post">
+            <img src="images/blog1.png" alt="Order Picking" />
+            <h3>Order Picking: Meaning, Methods & Best Choice for Your Grocery</h3>
+            <p class="date">June 20, 2025</p>
+          </div>
+
+          <div class="post">
+            <img src="images/blog2.png" alt="Assortment Planning" />
+            <h3>What is Assortment Planning in Retail & How to Optimize It?</h3>
+            <p class="date">May 12, 2025</p>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="search-box">
+            <h4>Search</h4>
+            <div class="search-input">
+              <input type="text" placeholder="Search" />
+              <button>🔍</button>
+            </div>
+          </div>
+
+          <div class="categories">
+            <h4>Poplar Category</h4>
+            <button>Shopping Tips</button>
+            <button>Grocery</button>
+            <button>Fruits&Vegetables</button>
+            <button>Bakery Products</button>
+          </div>
+
+          <div class="recent-posts">
+            <h4>Recent Post</h4>
+            <div class="recent-item">
+              <img src="images/recent1.png" alt="">
+              <div>
+                <p>Why is Omnichannel Grocery Changing the Way Your Customers Shop</p>
+                <span>10 July 2024</span>
+              </div><br>
+            </div>
+            <div class="recent-item">
+              <img src="images/recent2.png" alt="">
+              <div>
+                <p>What is Distributed Order Management (Dom) & How Does It Work?</p>
+                <span>12 August 2023</span>
+              </div>
+            </div>
+            <div class="recent-item">
+              <img src="images/blog3.png" alt="">
+              <div>
+                <p>Sale upto 20%</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+  }
+
+  .wishlist-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+  }
+
+  thead {
+    background-color: #4caf50;
+    color: rgb(0, 0, 0);
+  }
+
+  thead th {
+    text-align: left;
+    padding: 12px;
+    font-weight: 600;
+      font-size: 20px;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #ccc;
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    vertical-align: middle;
+  }
+
+  .product-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .product-cell img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .price {
+      font-size: 20px;
+    font-weight: 700;
+  }
+
+  .instock {
+      font-size: 20px;
+    color: #f39c12;
+    font-weight: 600;
+  }
+
+  .add-btn {
+    background-color: #4caf50;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .add-btn:hover {
+    background-color: #3e8e41;
+  }
+
+  /* ✅ Perfect alignment for bottom bar */
+  .bottom-bar {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    width: 100%;
+  }
+
+  .wishlist-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-wrap: nowrap;
+  }
+
+  .wishlist-controls label {
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .wishlist-controls input {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 20px;
+    width: 240px;
+  }
+
+  .copy-btn {
+    background-color: #4caf50;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .copy-btn:hover {
+    background-color: #3e8e41;
+  }
+
+  .clear-text {
+    color: #f39c12;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 20px;
+  }
+
+  .right-btns {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 10px;
+  }
+
+  /* ✅ Responsive: stack neatly on small screens */
+  @media (max-width: 768px) {
+    .wishlist-controls {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      width: 90%;
+    }
+    .wishlist-controls input {
+      width: 100%;
+    }
+    .right-btns {
+      margin-left: 0;
+    }
+  }
+
+
+
+   </style>
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+        <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+  <h2>Wishlist Section</h2>
+
+  <div class="wishlist-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Names</th>
+          <th>Price</th>
+          <th>Date Added</th>
+          <th>Stock Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="product-cell">
+            <img src="images/ashir.png" alt="Ashirvaad Atta">
+          </td>
+          <td>Ashirvaad Attaas</td>
+          <td class="price">$200</td>
+          <td>22 July 2025</td>
+          <td class="instock">InStock</td>
+          <td><button class="add-btn">Add to Cart</button></td>
+        </tr>
+        <tr>
+          <td class="product-cell">
+            <img src="images/banana.png" alt="Banana">
+          </td>
+          <td>Fresh Bananana</td>
+          <td class="price">$14</td>
+          <td>22 July 2025</td>
+          <td class="instock">InStock</td>
+          <td><button class="add-btn">Add to Cart</button></td>
+        </tr>
+        <tr>
+          <td class="product-cell">
+            <img src="images/cabbage.png" alt="Cabbage">
+          </td>
+          <td>Cabbage</td>
+          <td class="price">$134</td>
+          <td>22 July 2025</td>
+          <td class="instock">InStock</td>
+          <td><button class="add-btn">Add to Cart</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="wishlist-controls">
+      <label>Wishlist link</label>
+      <input type="text" placeholder="http://example.com">
+      <button class="copy-btn">Copy link</button>
+
+      <div class="right-btns">
+        <span class="clear-text">clear Wishlist</span>
+        <button class="add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  
+<script src="script.js"></script>
+</body>
+</html>

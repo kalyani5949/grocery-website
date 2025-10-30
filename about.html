@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+
+.about-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.about-section h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 500;
+  color: black;
+  font-size: 35px;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Image with Play Button */
+.about-image {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* Text Section */
+.about-text {
+  flex: 1;
+  min-width: 300px;
+  font-size: 22px;
+}
+
+.about-text .small-title {
+  color: gray;
+  font-size: 1.5em;
+  margin-bottom: 5px;
+}
+
+.about-text h3 {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+.highlight {
+  color: green;
+  font-weight: 600;
+}
+
+.desc {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Founder */
+.founder {
+  font-size: 30px;
+  text-align: center;
+  margin: 40px 0 20px 0;
+}
+
+.founder h4 {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+/* Bottom Image */
+.about-bottom img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.team-section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.team-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.team-subtitle {
+  color: #111;
+  font-size: 1.8em;
+  margin-bottom: 5px;
+}
+
+.team-container h2 {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+.highlight {
+  color: green;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Team Members */
+.team-members {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.member {
+  text-align: center;
+  width: 300px;
+}
+
+.member img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.member h3 {
+  margin: 15px 0 5px;
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+.member p {
+  color: #555;
+  font-size: 1.2em;
+}
+
+@media (max-width: 1200px) {
+  .about-container {
+    width: 95%;
+  }
+
+  .about-section h2 {
+    font-size: 32px;
+  }
+
+  .about-text {
+    font-size: 20px;
+  }
+
+  .founder {
+    font-size: 26px;
+  }
+
+  .member {
+    width: 270px;
+  }
+
+  .member img {
+    height: 320px;
+  }
+
+  .highlight {
+    font-size: 28px;
+  }
+}
+
+/* Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .about-image img {
+    max-width: 600px;
+    margin: auto;
+  }
+
+  .about-text {
+    font-size: 19px;
+  }
+
+  .about-section h2 {
+    font-size: 30px;
+  }
+
+  .about-text .small-title {
+    font-size: 1.3em;
+  }
+
+  .founder {
+    font-size: 24px;
+  }
+
+  .team-section {
+    padding: 40px 0;
+  }
+
+  .team-subtitle {
+    font-size: 1.6em;
+  }
+
+  .highlight {
+    font-size: 26px;
+  }
+
+  .member {
+    width: 260px;
+  }
+
+  .member img {
+    height: 300px;
+  }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .about-container {
+    width: 94%;
+  }
+
+  .about-section h2 {
+    font-size: 27px;
+    margin-bottom: 40px;
+  }
+
+  .about-text {
+    font-size: 18px;
+  }
+
+  .about-text .small-title {
+    font-size: 1.2em;
+  }
+
+  .desc {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .founder {
+    font-size: 22px;
+  }
+
+  .team-container {
+    width: 94%;
+  }
+
+  .team-subtitle {
+    font-size: 1.5em;
+  }
+
+  .highlight {
+    font-size: 24px;
+  }
+
+  .team-members {
+    gap: 30px;
+  }
+
+  .member {
+    width: 80%;
+    max-width: 320px;
+  }
+
+  .member img {
+    height: 280px;
+  }
+
+  .member h3 {
+    font-size: 1.3em;
+  }
+
+  .member p {
+    font-size: 1.1em;
+  }
+}
+
+
+   </style>
+</head>
+<body>
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+          <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+    <section class="about-section">
+    <div class="about-container">
+      <h2>About Us</h2>
+
+      <div class="about-content">
+        <!-- Left: Image with play button -->
+        <div class="about-image">
+          <img src="images/abt2.png" alt="About Image">
+         
+        </div>
+
+        <!-- Right: Text content -->
+        <div class="about-text">
+          <p class="small-title">About us</p>
+          <h3>Your Trusted Partner in</h3>
+          <h3 class="highlight">Fresh Grocery Delivery</h3>
+          <p class="desc">
+            A grocery store is a retail store that primarily sells a general line of food, such as fruits, vegetables,
+            meat, poultry, canned and frozen foods. Synonyms for grocery stores include supermarkets and food stores.
+          </p>
+        </div>
+      </div>
+
+      <!-- Founder Section -->
+      <div class="founder">
+        <h4>Jenny Alexa</h4>
+        <p>Our Founder</p>
+      </div>
+
+      <!-- Bottom Image -->
+      <div class="about-bottom">
+        <img src="images/abt1.png" alt="Founder Image">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="team-section">
+    <div class="team-container">
+      <p class="team-subtitle">Our team</p>
+      <h2>Meet The Passionate</h2>
+      <h2 class="highlight">Team Behind Our Success</h2>
+
+      <div class="team-members">
+        <!-- Member 1 -->
+        <div class="member">
+          <img src="images/team1.png" alt="Bessi Cooper">
+          <h3>Bessi Cooper</h3>
+          <p>CEO</p>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member">
+          <img src="images/team2.png" alt="Jane Cooper">
+          <h3>Jane Cooper</h3>
+          <p>General Manager</p>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="member">
+          <img src="images/team3.png" alt="Robert Axe">
+          <h3>Robert Axe</h3>
+          <p>Sales Executive</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+ <script src="script.js"></script>
+</body>
+</html>

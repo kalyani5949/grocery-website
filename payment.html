@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+
+ .step-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background-color: #48a14d;
+      border-radius: 8px;
+      padding: 10px 0;
+      color: #fff;
+      font-size: 20px;
+      margin: 30px auto;
+      width: 80%;
+    }
+
+    .step-container label input {
+      margin-right: 5px;
+    }
+
+    /* Product list */
+    .product-list {
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      background-color: #fff;
+    }
+
+    .product-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      flex: 1;
+      align-items: center;
+    }
+
+    .details p {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .details .price {
+      font-weight: 700;
+      color: #222;
+    }
+
+    /* Bottom section layout */
+    .bottom-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .order-summary {
+      background: #fff;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      padding: 15px;
+      width: 280px;
+      box-shadow: 1px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .order-summary h4 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    .order-summary p {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
+    }
+
+    .order-summary .total {
+      border-top: 1px solid #ddd;
+      margin-top: 10px;
+      padding-top: 8px;
+      font-weight: bold;
+    }
+
+    /* Payment Section */
+    .payment-area {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .payment-section {
+      background-color: #47a44b;
+      color: white;
+      width: 300px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .payment-section label {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    select {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      font-size: 15px;
+    }
+
+    .upi-icons {
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .upi-icons img {
+      width: 80px;
+      margin: 10px;
+      background: white;
+      border-radius: 10px;
+      padding: 5px;
+    }
+
+    .enter-details-btn, .confirm-btn {
+      background-color: black;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;
+      width: 100%;
+    }
+
+    /* Payment form next to details */
+    #paymentForm {
+      background: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+
+    #paymentForm input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup-content {
+      background: white;
+      color: black;
+      padding: 30px 50px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    }
+
+    #closePopup {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+   
+@media (max-width: 1200px) {
+  .step-container {
+    width: 90%;
+    font-size: 18px;
+  }
+
+  .product-list, .bottom-section {
+    width: 90%;
+  }
+
+  .order-summary, .payment-section, #paymentForm {
+    width: 250px;
+  }
+
+  .upi-icons img {
+    width: 70px;
+  }
+
+  .enter-details-btn, .confirm-btn {
+    font-size: 15px;
+  }
+}
+
+/* Tablets ≤992px */
+@media (max-width: 992px) {
+  .step-container {
+    width: 95%;
+    font-size: 17px;
+  }
+
+  .product-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .bottom-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .order-summary, .payment-section, #paymentForm {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .upi-icons img {
+    width: 60px;
+  }
+
+  .enter-details-btn, .confirm-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+
+/* Small Tablets / Large Mobile ≤768px */
+@media (max-width: 768px) {
+  .step-container {
+    flex-direction: column;
+    font-size: 16px;
+    padding: 8px 0;
+    gap: 10px;
+  }
+
+  .product-item img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .details p {
+    font-size: 16px;
+  }
+
+  .order-summary, .payment-section, #paymentForm {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .payment-area {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  select {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .upi-icons img {
+    width: 50px;
+    margin: 8px;
+  }
+
+  .enter-details-btn, .confirm-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+
+   </style>
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+        <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+  <div class="step-container">
+    <label><input type="radio" checked> Product card</label>
+    <label><input type="radio" checked> Check out page</label>
+    <label><input type="radio" checked> Payment page</label>
+  </div>
+
+  <!-- Product list -->
+  <div class="product-list">
+    <div class="product-item">
+      <img src="images/ashir.png" alt="product">
+      <div class="details">
+        <p>Ashirvaad Attaas</p>
+        <p class="date">22 August 2025</p>
+        <p class="price">$200</p>
+      </div>
+    </div>
+    <div class="product-item">
+      <img src="images/banana.png" alt="banana">
+      <div class="details">
+        <p>Fresh Banana</p>
+        <p class="date">22 August 2025</p>
+        <p class="price">$14</p>
+      </div>
+    </div>
+    <div class="product-item">
+      <img src="images/cabbage.png" alt="cabbage">
+      <div class="details">
+        <p>Cabbage</p>
+        <p class="date">22 August 2025</p>
+        <p class="price">$134</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order + Payment Side by Side -->
+  <div class="bottom-section">
+    <div class="order-summary">
+      <h4>Order Summary</h4>
+      <p>Items <span>3</span></p>
+      <p>Subtotal <span>$348</span></p>
+      <p>Shipping <span>$0</span></p>
+      <p>Taxes <span>$0</span></p>
+      <p>Coupon Discount <span>$100</span></p>
+      <div class="total">
+        <p>Total <span>$248</span></p>
+      </div>
+    </div>
+
+    <div class="payment-area">
+      <div class="payment-section">
+        <label for="payment-method">Choose payment</label>
+        <select id="payment-method">
+          <option value="">-- Select Payment Method --</option>
+          <option value="gpay">Google Pay</option>
+          <option value="phonepe">PhonePe</option>
+          <option value="paypal">PayPal</option>
+        </select>
+
+        <div id="payment-details" class="hidden">
+          <h3>Payment Details</h3>
+          <div class="upi-icons" id="upi-icons"></div>
+          <button class="enter-details-btn" id="enterBtn">Enter Details</button>
+        </div>
+      </div>
+
+      <!-- Payment Form Appears Beside Payment Details -->
+      <div id="paymentForm" class="hidden">
+        <h2>Payment Details</h2>
+        <label>Enter Name:</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+        <label>Enter UPI ID:</label>
+        <input type="text" id="upi" placeholder="example@upi" required>
+        <button class="confirm-btn" id="confirmBtn">Confirm Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-content">
+      <h3>✅ Payment Successful!</h3>
+      <p>Thank you for your purchase.</p>
+      <button id="closePopup">OK</button>
+    </div>
+  </div>
+
+
+  
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const paymentMethod = document.getElementById("payment-method");
+    const paymentDetails = document.getElementById("payment-details");
+    const upiIcons = document.getElementById("upi-icons");
+    const paymentForm = document.getElementById("paymentForm");
+
+    const icons = {
+      gpay: '<img src="images/gpay.png" alt="Google Pay">',
+      phonepe: '<img src="images/phonepe.jpg" alt="PhonePe">',
+      paypal: '<img src="images/paypal.png" alt="PayPal">'
+    };
+
+    paymentMethod.addEventListener("change", function () {
+      const selected = paymentMethod.value;
+      if (selected) {
+        paymentDetails.classList.remove("hidden");
+        upiIcons.innerHTML = icons[selected];
+      } else {
+        paymentDetails.classList.add("hidden");
+        upiIcons.innerHTML = "";
+      }
+    });
+
+    document.getElementById("enterBtn").addEventListener("click", function() {
+      paymentForm.classList.toggle("hidden");
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", function() {
+      const name = document.getElementById("name").value.trim();
+      const upi = document.getElementById("upi").value.trim();
+      if (name === "" || upi === "") {
+        alert("Please fill in all fields before confirming payment!");
+        return;
+      }
+      document.getElementById("popup").classList.remove("hidden");
+    });
+
+    document.getElementById("closePopup").addEventListener("click", function() {
+      document.getElementById("popup").classList.add("hidden");
+    });
+  </script>
+
+
+<script src="script.js"></script>
+</body>
+</html>

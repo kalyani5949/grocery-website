@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+
+ h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .order-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Product Item */
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #aaa;
+      padding: 10px 20px;
+      border-radius: 4px;
+      background-color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .order-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .order-details {
+      flex: 1;
+      margin-left: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .order-date {
+      text-align: right;
+      flex: 1;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .order-price {
+      width: 80px;
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* Summary Boxes */
+    .summary {
+      margin-top: 30px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .summary-item span {
+      font-weight: bold;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 0 5px;
+    }
+
+    /* Track Order Button */
+    .track-btn {
+      display: block;
+      margin: 30px auto 0;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 35px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .track-btn:hover {
+      background-color: #43a047;
+    }
+
+@media (max-width: 1200px) {
+  h2 {
+    font-size: 26px;
+  }
+
+  .order-details {
+    font-size: 17px;
+  }
+
+  .order-price {
+    font-size: 17px;
+  }
+
+  .summary-item {
+    font-size: 17px;
+    padding: 12px 20px;
+  }
+
+  .total {
+    font-size: 18px;
+  }
+
+  .track-btn {
+    font-size: 17px;
+    padding: 10px 30px;
+  }
+}
+
+/* Tablets (≤992px) */
+@media (max-width: 992px) {
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .order-item img {
+    width: 100%;
+    max-width: 150px;
+    margin-bottom: 10px;
+  }
+
+  .order-details {
+    margin-left: 0;
+    font-size: 16px;
+  }
+
+  .order-date {
+    text-align: left;
+    font-size: 15px;
+    margin-top: 5px;
+  }
+
+  .order-price {
+    width: 100%;
+    text-align: left;
+    margin-top: 5px;
+  }
+
+  .summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 20px;
+  }
+
+  .summary-item span {
+    margin-top: 5px;
+  }
+
+  .total {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .track-btn {
+    width: 100%;
+    padding: 12px 0;
+  }
+}
+
+/* Small Tablets / Large Mobiles (≤768px) */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .order-container {
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  .order-details {
+    font-size: 15px;
+  }
+
+  .order-date {
+    font-size: 14px;
+  }
+
+  .order-price {
+    font-size: 16px;
+  }
+
+  .summary-item {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+
+  .total {
+    font-size: 17px;
+    padding: 0 0;
+  }
+
+  .track-btn {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+}
+
+
+
+   </style>
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+          <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+<h2>My Order</h2>
+
+  <div class="order-container">
+
+    <!-- Product 1 -->
+    <div class="order-item">
+      <img src="images/atta.png" alt="Ashirvaad Atta">
+      <div class="order-details">Ashirvaad Attaas</div>
+      <div class="order-date">22 August 2025</div>
+      <div class="order-price">$200</div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="order-item">
+      <img src="images/banana.png" alt="Banana">
+      <div class="order-details">Banana</div>
+      <div class="order-date">22 August 2025</div>
+      <div class="order-price">$14</div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="order-item">
+      <img src="images/cabbage.png" alt="Cabbage">
+      <div class="order-details">Cabbage</div>
+      <div class="order-date">22 August 2025</div>
+      <div class="order-price">$134</div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary">
+      <div class="summary-item">
+        <div>Shipping</div>
+        <div>$0.00</div>
+      </div>
+      <div class="summary-item">
+        <div>Taxes</div>
+        <div>$0.00</div>
+      </div>
+      <div class="summary-item">
+        <div>Coupon Discount</div>
+        <div>-$100</div>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total">
+      <div>Total</div>
+      <div>$248</div>
+    </div>
+
+    <!-- Track Order Button -->
+    <button class="track-btn" onclick="window.location.href='track.html'">
+      Track Order
+    </button>
+  </div>
+
+
+  
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  
+<script src="script.js"></script>
+</body>
+</html>

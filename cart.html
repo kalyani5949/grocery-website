@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+   
+.progress-bar {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  background: #44a753;
+  color: white;
+  border-radius: 12px;
+  padding: 15px 0;
+  margin-bottom: 40px;
+}
+
+.progress-bar label {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.progress-bar input[type="radio"] {
+  margin-right: 8px;
+}
+
+/* Main Cart Layout */
+.cart-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.cart-left {
+  flex: 2;
+}
+
+/* Table Styles */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.cart-table th {
+  background: #44a753;
+  color: white;
+  font-size: 18px;
+  padding: 12px;
+  border-radius: 10px 10px 0 0;
+}
+
+.cart-table td {
+  text-align: center;
+  padding: 15px;
+
+  vertical-align: middle;
+  font-size: 18px;
+}
+
+.cart-table img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Quantity Controls */
+.qty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty button {
+  border: 1px solid #000;
+  background: white;
+  font-size: 18px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.qty input {
+  width: 45px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #000;
+  border-radius: 5px;
+}
+
+/* Coupon Section */
+.coupon-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.coupon-input {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 1px solid #000;
+  border-radius: 30px;
+}
+
+.apply-btn {
+  background: #44a753;
+  color: white;
+  font-size: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  color: orange;
+  text-decoration: none;
+  font-size: 16px;
+  margin-left: auto;
+}
+
+/* Summary Section */
+.cart-right {
+  flex: 1;
+}
+
+.summary {
+  border: 1px solid #999;
+  border-radius: 10px;
+  padding: 20px 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.summary h3 {
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.summary hr {
+  margin: 15px 0;
+}
+
+.summary h4 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: black;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .cart-container {
+    gap: 20px;
+  }
+
+  .cart-table th,
+  .cart-table td {
+    font-size: 17px;
+    padding: 10px;
+  }
+
+  .summary h3 {
+    font-size: 20px;
+  }
+
+  .summary p,
+  .summary h4 {
+    font-size: 17px;
+  }
+
+  .apply-btn {
+    font-size: 17px;
+    padding: 10px 20px;
+  }
+}
+
+/* Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+  .cart-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cart-left,
+  .cart-right {
+    width: 100%;
+  }
+
+  .cart-right {
+    margin-top: 30px;
+  }
+
+  .progress-bar {
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 12px 10px;
+  }
+
+  .progress-bar label {
+    font-size: 17px;
+  }
+
+  .cart-table img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .qty button {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .qty input {
+    width: 40px;
+    font-size: 16px;
+  }
+
+  .coupon-section {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .coupon-input {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .clear-cart {
+    font-size: 15px;
+    text-align: center;
+    margin: 10px auto 0;
+  }
+
+  .summary {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  .checkout-btn {
+    font-size: 17px;
+    padding: 12px 0;
+  }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .progress-bar {
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  .progress-bar label {
+    font-size: 16px;
+  }
+
+  .cart-table {
+    font-size: 15px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .cart-table th,
+  .cart-table td {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .cart-table img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .coupon-section {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .coupon-input,
+  .apply-btn {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .clear-cart {
+    font-size: 15px;
+  }
+
+  .summary h3 {
+    font-size: 20px;
+  }
+
+  .summary p,
+  .summary h4 {
+    font-size: 16px;
+  }
+
+  .checkout-btn {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+       <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+  <div class="progress-bar">
+    <label><input type="radio" checked> Product card</label>
+    <label><input type="radio"> Check out page</label>
+    <label><input type="radio"> Payment page</label>
+  </div>
+
+  <!-- Cart Container -->
+  <div class="cart-container">
+
+    <!-- Cart Table -->
+    <div class="cart-left">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Names</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="images/ashir.png" alt="Atta"></td>
+            <td>Ashirvaad Attaas</td>
+            <td class="qty">
+              <button class="minus">−</button>
+              <input type="text" value="1">
+              <button class="plus">+</button>
+            </td>
+            <td>$200</td>
+          </tr>
+
+          <tr>
+            <td><img src="images/banana.png" alt="Banana"></td>
+            <td>Fresh Bananana</td>
+            <td class="qty">
+              <button class="minus">−</button>
+              <input type="text" value="1">
+              <button class="plus">+</button>
+            </td>
+            <td>$14</td>
+          </tr>
+
+          <tr>
+            <td><img src="images/cabbage.png" alt="Cabbage"></td>
+            <td>Cabbage</td>
+            <td class="qty">
+              <button class="minus">−</button>
+              <input type="text" value="1">
+              <button class="plus">+</button>
+            </td>
+            <td>$134</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="coupon-section">
+        <input type="text" placeholder="Coupencode" class="coupon-input">
+        <button class="apply-btn">Apply coupen</button>
+        <a href="#" class="clear-cart">Clear Shopping cart</a>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="cart-right">
+      <div class="summary">
+        <h3>Order Summary</h3>
+        <p>Items <span>3</span></p>
+        <p>Subtotal <span>$348</span></p>
+        <p>Shipping <span>Rs.00.0</span></p>
+        <p>Taxes <span>Rs.00.0</span></p>
+        <p>Coupen Discount <span>$.100</span></p>
+        <hr>
+        <h4>Total <span>$248</span></h4>
+      <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+  Proceed to checkout
+</button>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  
+   <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

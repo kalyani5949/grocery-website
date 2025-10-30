@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+   <style>
+.contact-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  margin-bottom: 100px;
+}
+
+.contact-section h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 500;
+  color: black;
+    font-size:3rem;
+}
+
+.contact-section .intro {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 10px auto;
+  line-height: 1.2;
+  color: #333;
+  text-align: left;
+   font-size:1.5rem;
+   margin-bottom: 20px;
+}
+
+.contact-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 150px;
+ 
+}
+
+
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+   font-size:1.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+   font-size:1.5rem;
+}
+
+.icon {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.info-item h4 {
+  margin: 0;
+   font-size:1.8rem;
+  font-weight: 500;
+}
+
+.info-item p {
+  margin: 5px 0 0;
+  font-size:1.2em;
+}
+
+/* Right image */
+.contact-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.contact-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+@media (max-width: 1200px) {
+  .contact-content {
+    gap: 30px;
+    margin-top: 100px;
+  }
+
+  .contact-section h2 {
+    font-size: 2.5rem;
+  }
+
+  .contact-section .intro {
+    font-size: 1.4rem;
+  }
+
+  .info-item h4 {
+    font-size: 1.6rem;
+  }
+
+  .info-item p {
+    font-size: 1.1rem;
+  }
+
+  .contact-image img {
+    max-width: 450px;
+  }
+}
+
+/* ---------- Tablets (≤992px) ---------- */
+@media (max-width: 992px) {
+  .contact-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 50px;
+    margin-top: 80px;
+  }
+
+  .contact-info {
+    align-items: center;
+    gap: 25px;
+  }
+
+  .info-item {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .info-item h4 {
+    font-size: 1.6rem;
+  }
+
+  .info-item p {
+    font-size: 1.1rem;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-image {
+    justify-content: center;
+  }
+
+  .contact-image img {
+    max-width: 400px;
+    width: 90%;
+  }
+}
+
+/* ---------- Mobile Devices (≤768px) ---------- */
+@media (max-width: 768px) {
+  .contact-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .contact-section .intro {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .contact-content {
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .contact-info {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-item h4 {
+    font-size: 1.4rem;
+  }
+
+  .info-item p {
+    font-size: 1rem;
+  }
+
+  .contact-image img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+  }
+}
+
+
+   </style>
+</head>
+<body>
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Market Header</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ 
+ <header class="navbar">
+    <div class="top-row">
+      <!-- Logo -->
+      
+    <div class="logo">
+      <img src="images/logo.png" alt="The Market Grocery Logo">
+    </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+       <div class="header-icons">
+        <img src="images/usernav.png" alt="User" class="user-img" id="userIcon">
+ <div class="user-dropdown" id="userMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li onclick="window.location.href='personalinfo.html'">Personal Information</li>
+          <li onclick="window.location.href='orders.html'">My Order</li>
+          <li onclick="window.location.href='track.html'">Tracking Order</li>
+          <li onclick="window.location.href='password.html'">Password Manager</li>
+          <li onclick="window.location.href='logout.html'">Logout</li>
+    </ul>
+  </div>
+     <i class="fa-regular fa-heart" onclick="window.location.href='wish.html'" ></i>
+    <i class="fa-solid fa-cart-shopping" onclick="window.location.href='cart.html'"></i>
+        <i class="fa-regular fa-bell" id="bell-icon"></i>
+      </div>
+     
+    </div>
+
+    <!-- Navigation Links BELOW search bar -->
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact us</a>
+      <a href="about.html">About us</a>
+    </nav>
+  </header>
+
+
+  
+  <div class="notification-popup" id="notificationPopup">
+    <h3>Order Updates</h3>
+    <ul>
+      <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+      <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+      <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+    </ul>
+  </div>
+
+
+   <section class="contact-section">
+    <div class="contact-container">
+
+      <h2>Contact Us</h2>
+      <p class="intro">
+        We're here to help you make your house feel like home.
+      </p>
+      <p class="intro">
+        Whether you have questions about a product, need help with your order, or simply want advice on styling your space — <strong>our team is ready to assist.</strong>
+      </p>
+
+      <div class="contact-content">
+        <!-- Left Column -->
+        <div class="contact-info">
+          
+          <div class="info-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/854/854894.png" alt="Address Icon" class="icon">
+            <div>
+              <h4>Address:</h4>
+              <p>123 Creative learn street, Roman City, TX 54321</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Phone Icon" class="icon">
+            <div>
+              <h4>Phone:</h4>
+              <p>+1 234 567 890</p>
+            </div>
+          </div>
+
+          <div class="info-item social">
+            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Social Icon" class="icon">
+            <div>
+              <h4>Follow Us:</h4>
+              <p>[Instagram , Facebook]</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="contact-image">
+          <img src="images/contact.png" alt="Shopping Woman">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Left Section -->
+      <div class="footer-left">
+        <div class="footer-left-top">
+          <!-- Girl Image -->
+          <img src="images/footerimage.png" alt="Girl shopping" class="person-img">
+
+          <!-- Logo and Social -->
+          <div class="footer-left-content">
+            <div class="logo-section">
+              <img src="images/logo.png" alt="Logo" class="logo">
+            </div>
+
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="footer-links">
+        <div class="column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Career</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track your order</a></li>
+            <li><a href="#">Return</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h4>Our Information</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">User terms & Conditions</a></li>
+            <li><a href="#">Return Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-right">
+        <h4>Contact info</h4>
+        <p>123-456-789</p>
+        <p>example@gmail.com</p>
+        <p>72, north street</p>
+        <p>Mumbai-001</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 My Market. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
